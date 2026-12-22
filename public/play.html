@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Swipe Live — Play</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/play.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <main class="app-root play-shell">
+    <header class="play-topbar">
+      <div class="player-badge">
+        <span class="color-dot" id="playerDot" style="background:var(--accent)"></span>
+        <span id="playerLabel">Swipe</span>
+      </div>
+      <div class="play-timer tabular hidden" id="playTimer">00:00</div>
+      <button class="btn btn-sm btn-ghost" id="btnPlayMute" aria-label="Mute sound">SFX</button>
+    </header>
+
+    <div class="play-stats-row hidden" id="playStatsRow">
+      <span id="playProgress">0/0</span>
+      <span id="playStudentTurn"></span>
+      <span class="tabular" id="playScore">0 pts</span>
+    </div>
+
+    <section class="play-center" id="playStage">
+      <!-- Dynamic stage rendered by play.js -->
+    </section>
+
+    <div class="direction-pad hidden" id="directionPad">
+      <button class="dir-btn false" data-dir="F"><strong>←</strong><span>False</span></button>
+      <button class="dir-btn later" data-dir="UP" id="btnDirUp"><strong>↑</strong><span>Later</span></button>
+      <button class="dir-btn trash" data-dir="DOWN"><strong>↓</strong><span>Trash</span></button>
+      <button class="dir-btn true" data-dir="T"><strong>→</strong><span>True</span></button>
+    </div>
+  </main>
+
+  <script src="/js/sfx.js"></script>
+  <script src="/js/wsClient.js"></script>
+  <script src="/js/play.js"></script>
+</body>
+</html>

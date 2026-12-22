@@ -1,0 +1,62 @@
+{
+  "name": "swipe-live",
+  "version": "1.0.0",
+  "description": "Offline classroom card-swiping quiz app for Mac Host, Projector TV, and local browser players.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/index.js",
+    "build:mac": "electron-builder --mac dmg",
+    "build:mac:arm64": "electron-builder --mac dmg --arm64",
+    "build:mac:x64": "electron-builder --mac dmg --x64"
+  },
+  "keywords": [
+    "classroom",
+    "quiz",
+    "offline",
+    "swipe",
+    "education",
+    "mac"
+  ],
+  "author": "James Prae Liclican",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.praejames.swipelive",
+    "productName": "Swipe Live",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "public/**/*",
+      "templates/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "title": "Swipe Live"
+    }
+  }
+}

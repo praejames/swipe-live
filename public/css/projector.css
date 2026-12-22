@@ -1,0 +1,463 @@
+/* ==========================================================================
+   Swipe Live — Projector / TV Present Mode Styles (10-foot viewing distance)
+   ========================================================================== */
+
+body {
+  overflow: hidden;
+}
+
+.proj-shell {
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 1.8rem 2.6rem 1.4rem;
+  gap: 1.2rem;
+  position: relative;
+}
+
+.proj-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.proj-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.proj-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.proj-timer {
+  font-family: var(--font-mono);
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  font-weight: 800;
+  padding: 0.45rem 1.1rem;
+  border-radius: 14px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  color: var(--ink-primary);
+}
+
+.proj-timer.urgent {
+  color: #FFFFFF;
+  background: var(--tone-false);
+  animation: pulseTimer 0.7s infinite alternate;
+}
+
+@keyframes pulseTimer {
+  from { transform: scale(1); }
+  to   { transform: scale(1.06); }
+}
+
+.proj-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  width: 100%;
+}
+
+/* ---- LOBBY (QR + JOIN URL) ---- */
+.proj-lobby {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  max-width: 1180px;
+  width: 100%;
+}
+
+.proj-qr-card {
+  padding: 1.4rem;
+  border-radius: 28px;
+  background: #FFFFFF;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.proj-qr-card img {
+  display: block;
+  width: clamp(220px, 26vw, 330px);
+  height: clamp(220px, 26vw, 330px);
+}
+
+.proj-join-heading {
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.6rem;
+  line-height: 1.08;
+}
+
+.proj-join-url {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.3rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.6rem 1.2rem;
+  border-radius: 16px;
+  margin: 0.7rem 0 1.4rem;
+}
+
+.proj-joined-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.proj-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* ---- PRE-GAME GROUP LINEUP ---- */
+.proj-lineup {
+  width: 100%;
+  max-width: 1320px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.4rem;
+}
+
+.lineup-heading {
+  text-align: center;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.lineup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.lineup-card {
+  padding: 1.2rem 1.3rem;
+  border-radius: 20px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  border-top: 8px solid var(--team-color, var(--accent));
+}
+
+.lineup-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.lineup-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lineup-member {
+  padding: 0.35rem 0.75rem;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+/* ---- PROJECTED QUESTION CARD (Everybody / Parallel) ---- */
+.proj-question-layout {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.proj-question-layout.with-bars {
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
+  max-width: 1360px;
+}
+
+.proj-card-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.proj-card-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 14px -10px -14px 10px;
+  border-radius: 28px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  transform: rotate(1.2deg);
+  z-index: 0;
+}
+
+.proj-q-card {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2rem, 4vw, 3.8rem);
+  min-height: clamp(260px, 40vh, 420px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  border-radius: 28px;
+}
+
+.proj-q-eyebrow {
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-secondary);
+}
+
+.proj-q-text {
+  font-size: clamp(1.9rem, 3.8vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  margin: 1rem 0;
+  color: var(--ink-primary);
+}
+
+.proj-answer-stamp {
+  display: inline-flex;
+  align-self: center;
+  padding: 0.5rem 1.6rem;
+  border-radius: 14px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 4px solid currentColor;
+  transform: rotate(-3deg);
+  animation: stampPop 0.3s cubic-bezier(0.2, 1.4, 0.3, 1);
+}
+
+@keyframes stampPop {
+  from { transform: scale(1.6) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1) rotate(-3deg); opacity: 1; }
+}
+
+/* ---- LIVE GROWING / SHRINKING TEAM COLOR BARS ---- */
+.bars-stage {
+  width: 100%;
+  max-width: 1320px;
+  height: 100%;
+  max-height: 68vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.8rem, 2vw, 1.8rem);
+  padding: 2rem 1rem 0;
+}
+
+.bar-col {
+  flex: 1;
+  max-width: 150px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.bar-score {
+  font-family: var(--font-mono);
+  font-size: clamp(1.3rem, 2.3vw, 2.1rem);
+  font-weight: 900;
+  color: var(--ink-primary);
+  transition: transform 0.25s ease;
+}
+
+.bar-track {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  position: relative;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 18px 18px 10px 10px;
+  background: var(--team-color, var(--accent));
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.35) inset,
+    0 12px 28px -8px rgba(0, 0, 0, 0.28);
+  min-height: 22px;
+  transition: height 0.55s cubic-bezier(0.22, 1.25, 0.36, 1), background-color 0.3s ease;
+}
+
+.bar-name {
+  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.bar-student {
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+/* ---- MYSTERY / HIDDEN LEADERBOARD ---- */
+.proj-mystery {
+  text-align: center;
+  max-width: 720px;
+  padding: 3rem 3.5rem;
+  border-radius: 28px;
+}
+
+.proj-mystery h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0.5rem 0;
+}
+
+/* ---- ANIMATED RACE-LIST REVEAL (FLIP!) ---- */
+.race-container {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.race-title {
+  text-align: center;
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.4rem;
+}
+
+.race-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  position: relative;
+}
+
+.race-row {
+  display: grid;
+  grid-template-columns: 64px minmax(140px, 240px) minmax(0, 1fr) 110px;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 18px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-panel);
+  transition: transform 0.75s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.4s ease, box-shadow 0.35s ease;
+}
+
+.race-row.rank-1 {
+  border: 2px solid #D4A017;
+  box-shadow: 0 18px 40px -12px rgba(212, 160, 23, 0.42);
+  transform: scale(1.03);
+}
+
+.race-rank {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  font-weight: 900;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+.race-row.rank-1 .race-rank { color: #B8860B; }
+.race-row.rank-2 .race-rank { color: #71717A; }
+.race-row.rank-3 .race-rank { color: #A05A2C; }
+
+.race-name-wrap {
+  min-width: 0;
+}
+
+.race-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.race-sub {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.race-bar-track {
+  height: 22px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.race-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--team-color, var(--accent));
+  transition: width 0.9s cubic-bezier(0.22, 1.15, 0.36, 1);
+}
+
+.race-score {
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 900;
+  text-align: right;
+}
+
+/* Footer */
+.proj-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}

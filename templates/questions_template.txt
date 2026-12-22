@@ -1,0 +1,14 @@
+// Swipe Live — Simple Questions Template (.txt)
+// Format:  Question text = T   (or F)
+// Optional per-question overrides:
+//   Question text = T +15 -5
+// Lines starting with // are ignored.
+
+Water boils at 100 degrees Celsius at sea level. = T
+The Great Wall of China is visible from Mars with the naked eye. = F
+Sound travels faster in water than in air. = T
+Penguins can fly short distances over ice. = F
+Lightning never strikes the same place twice. = F
+A triangle's interior angles always add up to 180 degrees. = T
+Bats are completely blind. = F
+Humans share roughly 60 percent of their DNA with bananas. = T

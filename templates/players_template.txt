@@ -1,0 +1,21 @@
+// Swipe Live — Simple Players & Groups Template (.txt)
+// Use "# Group Name" to group students together.
+// Or omit # headers and just list names one per line to randomize groups inside the app.
+
+# Team Red
+Ana
+Ben
+Carla
+Diego
+
+# Team Blue
+Elena
+Felix
+Grace
+Hana
+
+# Team Green
+Ivan
+Julia
+Ken
+Lina

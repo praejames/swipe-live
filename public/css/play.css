@@ -1,0 +1,397 @@
+/* ==========================================================================
+   Swipe Live — Player Mobile / iPad Swipe Deck Styles
+   ========================================================================== */
+
+html, body {
+  overflow: hidden;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.play-shell {
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.95rem 1.1rem 1.1rem;
+  max-width: 560px;
+  margin: 0 auto;
+  gap: 0.7rem;
+}
+
+.play-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.player-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-size: 0.85rem;
+  font-weight: 700;
+  max-width: 60%;
+}
+
+.player-badge span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-timer {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.4rem 0.85rem;
+  border-radius: 12px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.play-timer.urgent {
+  background: var(--tone-false);
+  color: #FFFFFF;
+  animation: pulseTimer 0.6s infinite alternate;
+}
+
+@keyframes pulseTimer {
+  from { transform: scale(1); }
+  to   { transform: scale(1.07); }
+}
+
+.play-stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  padding: 0 0.25rem;
+}
+
+/* ---- CENTER STAGE / JOIN CARD ---- */
+.play-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  position: relative;
+}
+
+.join-card {
+  width: 100%;
+  padding: 1.75rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.join-card h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+.group-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-height: 45dvh;
+  overflow-y: auto;
+  padding: 0.2rem;
+}
+
+.group-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 14px;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-card);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.group-pick-btn:active { transform: scale(0.97); }
+.group-pick-btn.selected {
+  border-color: var(--team-color, var(--accent));
+  background: var(--surface-panel);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ---- PASS-THE-DEVICE HANDOFF OVERLAY ---- */
+.handoff-card {
+  width: 100%;
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.handoff-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.handoff-name {
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  margin: 0;
+  line-height: 1.05;
+}
+
+.student-pick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+}
+
+.student-pill {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-card);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  color: var(--ink-primary);
+}
+
+.student-pill.selected {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent-dark);
+}
+
+.student-pill.played {
+  opacity: 0.55;
+}
+
+/* ---- SKEUOMORPHIC CARD DECK STACK ---- */
+.deck-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: min(56dvh, 460px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+/* Physical stacked cards underneath */
+.deck-ghost {
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  border-radius: var(--radius-card);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.16);
+  pointer-events: none;
+}
+
+.deck-ghost.g1 {
+  transform: translateY(12px) scale(0.95) rotate(-1.6deg);
+  opacity: 0.88;
+}
+
+.deck-ghost.g2 {
+  transform: translateY(22px) scale(0.90) rotate(1.9deg);
+  opacity: 0.65;
+}
+
+.swipe-card {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  transform-origin: 50% 85%;
+  transition: box-shadow 0.2s ease;
+}
+
+.swipe-card:active {
+  cursor: grabbing;
+  box-shadow: var(--shadow-card-lifted);
+}
+
+.card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  position: relative;
+  z-index: 2;
+}
+
+.card-question-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 0.4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card-question-text {
+  font-size: clamp(1.25rem, 4.8vw, 1.7rem);
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.card-meta-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  position: relative;
+  z-index: 2;
+}
+
+/* Directional Ink Stamp Overlay during Drag */
+.swipe-stamp {
+  position: absolute;
+  top: 24px;
+  padding: 0.35rem 0.9rem;
+  border-radius: 10px;
+  border: 3.5px solid currentColor;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: var(--surface-card);
+}
+
+.stamp-true  { left: 22px; color: var(--tone-true); transform: rotate(-12deg); }
+.stamp-false { right: 22px; color: var(--tone-false); transform: rotate(12deg); }
+.stamp-later { left: 50%; top: auto; bottom: 30px; transform: translateX(-50%); color: var(--tone-later); }
+.stamp-trash { left: 50%; top: 30px; transform: translateX(-50%); color: var(--tone-trash); }
+
+/* Quick Tap Direction Pad (accessible fallback + visual guide) */
+.direction-pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.dir-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  padding: 0.58rem 0.3rem;
+  border-radius: 13px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.dir-btn strong { font-size: 0.96rem; }
+.dir-btn.false strong { color: var(--tone-false); }
+.dir-btn.true strong  { color: var(--tone-true); }
+.dir-btn.later strong { color: var(--tone-later); }
+.dir-btn.trash strong { color: var(--tone-trash); }
+.dir-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Feedback Flash Banner */
+.feedback-flash {
+  position: fixed;
+  top: 16%;
+  left: 50%;
+  transform: translate(-50%, 0) scale(0.95);
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: #FFFFFF;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+  animation: flashPop 0.65s ease forwards;
+}
+
+@keyframes flashPop {
+  0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+  20%  { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  75%  { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -18px) scale(0.94); }
+}
+
+.waiting-dots {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.waiting-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: bounceDot 1s infinite ease-in-out;
+}
+.waiting-dots i:nth-child(2) { animation-delay: 0.16s; }
+.waiting-dots i:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes bounceDot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1.1); opacity: 1; }
+}

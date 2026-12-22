@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Swipe Live — Solo Practice</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/play.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <canvas id="confettiCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+  <main class="app-root play-shell">
+    <header class="play-topbar">
+      <a class="player-badge" href="/" style="text-decoration:none;color:var(--ink-primary)">
+        <span class="color-dot" style="background:var(--accent)"></span>
+        <span id="soloBrand">Swipe Solo</span>
+      </a>
+      <div class="play-timer tabular hidden" id="soloTimer">00:00</div>
+      <button class="btn btn-sm btn-ghost" id="btnSoloMute">SFX</button>
+    </header>
+
+    <div class="play-stats-row hidden" id="soloStatsRow">
+      <span id="soloProgress">0/0</span>
+      <span id="soloTitle"></span>
+      <span class="tabular" id="soloScore">0 pts</span>
+    </div>
+
+    <section class="play-center" id="soloStage"></section>
+
+    <div class="direction-pad hidden" id="soloPad">
+      <button class="dir-btn false" data-dir="F"><strong>←</strong><span>False</span></button>
+      <button class="dir-btn later" data-dir="UP" id="btnSoloUp"><strong>↑</strong><span>Later</span></button>
+      <button class="dir-btn trash" data-dir="DOWN"><strong>↓</strong><span>Trash</span></button>
+      <button class="dir-btn true" data-dir="T"><strong>→</strong><span>True</span></button>
+    </div>
+  </main>
+
+  <script src="/js/sfx.js"></script>
+  <script src="/js/wsClient.js"></script>
+  <script src="/js/templates.js"></script>
+  <script src="/js/confetti.js"></script>
+  <script src="/js/solo.js"></script>
+</body>
+</html>

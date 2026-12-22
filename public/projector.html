@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swipe Live — Projector</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/projector.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="app-root proj-shell">
+    <header class="proj-header">
+      <div class="proj-title">
+        <span class="brand-icon"></span>
+        <span id="projGameName">Swipe</span>
+        <span class="chip chip-accent" id="projModeBadge">Lobby</span>
+      </div>
+      <div class="proj-meta">
+        <div class="chip" id="projDeckTitle">Loading deck...</div>
+        <div class="proj-timer tabular hidden" id="projTimer">00:00</div>
+        <button class="btn btn-sm btn-ghost" id="btnProjMute" title="Toggle Sound">SFX On</button>
+      </div>
+    </header>
+
+    <section class="proj-stage" id="projStage">
+      <!-- Rendered dynamically by projector.js -->
+    </section>
+
+    <footer class="proj-footer">
+      <span id="projFooterLeft">Swipe Right = True · Swipe Left = False · Swipe Up = Pass Once · Swipe Down = Trash</span>
+      <span id="projFooterRight">0 connected</span>
+    </footer>
+  </main>
+
+  <script src="/js/sfx.js"></script>
+  <script src="/js/wsClient.js"></script>
+  <script src="/js/confetti.js"></script>
+  <script src="/js/projector.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+question,answer,rightPoints,wrongPenalty,trashPenalty
+Water boils at 100 degrees Celsius at sea level.,T,10,-5,0
+The Great Wall of China is visible from Mars with the naked eye.,F,10,-5,0
+Sound travels faster in water than in air.,T,10,-5,0
+Penguins can fly short distances over ice.,F,10,-5,0
+Lightning never strikes the same place twice.,F,10,-5,0
+A triangle's interior angles always add up to 180 degrees.,T,10,-5,0
+Bats are completely blind.,F,10,-5,0
+Humans share roughly 60 percent of their DNA with bananas.,T,10,-5,0

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swipe Live — Host Console</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/host.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <div class="app-root host-shell">
+    <header class="host-topbar">
+      <div class="topbar-left">
+        <a href="/" class="brand-mark" title="Back to Launcher">
+          <span class="brand-icon"></span>
+          <span id="hostGameName">Swipe</span>
+        </a>
+        <span class="chip" id="hostStatusChip">Lobby</span>
+      </div>
+
+      <nav class="host-nav" aria-label="Host sections">
+        <button class="active" data-tab="live">Host</button>
+        <button data-tab="decks">Decks</button>
+        <button data-tab="players">Players & Groups</button>
+        <button data-tab="reports">Reports</button>
+        <button data-tab="settings">Appearance</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button class="btn btn-sm btn-ghost" id="btnHostMute">SFX On</button>
+        <button class="btn btn-sm" id="btnOpenProjector">Open Projector</button>
+      </div>
+    </header>
+
+    <main class="host-main">
+      <!-- ==================== TAB: LIVE / HOST ==================== -->
+      <section id="tab-live">
+        <div class="host-grid">
+          <div class="stack-md">
+            <!-- Game Control & Projector Switcher -->
+            <div class="deck-panel panel-pad stack-md">
+              <div class="section-head" style="margin-bottom:0">
+                <div>
+                  <h2 class="section-title">Present Mode Controls</h2>
+                  <p class="section-sub">Control what students see on the TV while viewing answers & scores here.</p>
+                </div>
+                <div class="row-wrap">
+                  <button class="btn btn-primary" id="btnStartGame">Start Game</button>
+                  <button class="btn hidden" id="btnPauseGame">Pause</button>
+                  <button class="btn hidden" id="btnResumeGame">Resume</button>
+                  <button class="btn btn-primary hidden" id="btnRevealWinners">Reveal Winners</button>
+                  <button class="btn btn-sm btn-ghost hidden" id="btnResetLobby">Reset</button>
+                </div>
+              </div>
+
+              <div>
+                <span class="field-label">Projector Screen Shows</span>
+                <div class="projector-bar" id="projectorBar">
+                  <button class="btn" data-pmode="lobby">QR Lobby</button>
+                  <button class="btn" data-pmode="lineup">Group Lineup</button>
+                  <button class="btn" data-pmode="live">Live / Bars</button>
+                  <button class="btn" data-pmode="mystery">Mystery</button>
+                  <button class="btn" data-pmode="reveal">Race Reveal</button>
+                </div>
+              </div>
+
+              <!-- Presenter-only Cue Card during Parallel Mode -->
+              <div id="presenterCueBox" class="hidden stack-sm">
+                <div class="presenter-cue">
+                  <div class="presenter-cue-label" id="cueLabel">Current Question</div>
+                  <p class="presenter-cue-text" id="cueText"></p>
+                  <div class="row-wrap" style="margin-top:0.75rem">
+                    <span class="chip" id="cueAnswer">Answer: —</span>
+                    <span class="spacer"></span>
+                    <button class="btn btn-sm" id="btnRevealAnswer">Show Answer on TV</button>
+                    <button class="btn btn-sm btn-primary" id="btnNextQuestion">Next Question →</button>
+                  </div>
+                </div>
+                <div class="presenter-cue" style="opacity:0.85">
+                  <div class="presenter-cue-label" style="color:var(--ink-secondary)">Up Next (Mac Only)</div>
+                  <p class="presenter-cue-text" style="font-size:0.95rem" id="cueNextText">—</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode Selector -->
+            <div class="deck-panel panel-pad stack-md">
+              <div class="section-head" style="margin-bottom:0">
+                <div>
+                  <h2 class="section-title">Game Mode & Deck</h2>
+                  <p class="section-sub">Choose how your class plays this session.</p>
+                </div>
+                <select class="select" id="selActiveDeck" style="width:auto;min-width:210px"></select>
+              </div>
+
+              <div class="mode-grid" id="modeGrid">
+                <button class="mode-card" data-mode="everybody">
+                  <strong>Everybody Mode</strong>
+                  <span>1 shared iPad passed around class. Projector shows the question & prompts the next student.</span>
+                </button>
+                <button class="mode-card" data-mode="group">
+                  <strong>Group Mode</strong>
+                  <span>Up to 10 groups, 1 device per team. Live colored bars grow/shrink & prompt who plays next.</span>
+                </button>
+                <button class="mode-card" data-mode="fast">
+                  <strong>Fast Mode</strong>
+                  <span>5–10 devices. Randomized question order with timers for quick formative assessment.</span>
+                </button>
+                <button class="mode-card" data-mode="parallel">
+                  <strong>Parallel Mode (Host-Led)</strong>
+                  <span>Everyone gets the exact same question together. You control when to advance.</span>
+                </button>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="config-grid">
+                <div>
+                  <label class="field-label" for="cfgTimerMode">Timer Type (Required)</label>
+                  <select class="select" id="cfgTimerMode">
+                    <option value="question">Per Question</option>
+                    <option value="session">Whole Session</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="cfgDuration">Duration (Seconds)</label>
+                  <input class="input tabular" type="number" id="cfgDuration" min="5" max="3600" value="20">
+                </div>
+                <div id="wrapQuestionsPerTurn">
+                  <label class="field-label" for="cfgPerTurn">Pass After X Cards</label>
+                  <input class="input tabular" type="number" id="cfgPerTurn" min="1" max="50" value="1">
+                </div>
+                <div id="wrapTurnOrder">
+                  <label class="field-label" for="cfgTurnOrder">Student Turn Order</label>
+                  <select class="select" id="cfgTurnOrder">
+                    <option value="sequential">In Order (loops)</option>
+                    <option value="any">Any Student in Group</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- All 4 Swipe Scores + Speed Bonus -->
+            <div class="deck-panel panel-pad stack-md">
+              <div>
+                <h2 class="section-title">Scoring Rules</h2>
+                <p class="section-sub">Swipe Up (Pass) moves a card to the very end, allowed once only. Timeouts score 0.</p>
+              </div>
+              <div class="score-row">
+                <div>
+                  <label class="field-label" for="cfgRightPts">Right Answer (+)</label>
+                  <input class="input tabular" type="number" id="cfgRightPts" value="10">
+                </div>
+                <div>
+                  <label class="field-label" for="cfgWrongPts">Wrong Answer (-)</label>
+                  <input class="input tabular" type="number" id="cfgWrongPts" value="-5">
+                </div>
+                <div>
+                  <label class="field-label" for="cfgPassPts">Pass / Up</label>
+                  <input class="input tabular" type="number" id="cfgPassPts" value="0">
+                </div>
+                <div>
+                  <label class="field-label" for="cfgRevisitPct">Revisit Worth (%)</label>
+                  <input class="input tabular" type="number" id="cfgRevisitPct" min="0" max="100" value="50">
+                </div>
+                <div>
+                  <label class="field-label" for="cfgTrashPts">Trashed / Down</label>
+                  <input class="input tabular" type="number" id="cfgTrashPts" value="0">
+                </div>
+                <div>
+                  <label class="field-label" for="cfgSpeedMax">Speed Bonus Max</label>
+                  <input class="input tabular" type="number" id="cfgSpeedMax" min="0" max="50" value="5">
+                </div>
+              </div>
+              <div class="config-grid">
+                <label class="toggle-line">
+                  <span>Enable Speed / Earliest Bonus</span>
+                  <input type="checkbox" id="cfgSpeedEnabled" checked>
+                </label>
+                <label class="toggle-line">
+                  <span>Randomize Question Order</span>
+                  <input type="checkbox" id="cfgRandomizeQ">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Join QR + Room Lock + Live Roster -->
+          <div class="stack-md">
+            <div class="deck-panel qr-card">
+              <div class="qr-frame" id="hostQrFrame">
+                <img id="hostQrImg" alt="Join QR Code" src="">
+              </div>
+              <div class="join-url" id="hostJoinUrl">Detecting hotspot address…</div>
+              <div class="row-wrap" style="justify-content:center">
+                <a class="btn btn-sm" href="/play.html" target="_blank">Open Test Player</a>
+                <a class="btn btn-sm" href="/solo.html" target="_blank">Solo Mode</a>
+              </div>
+              <label class="toggle-line" style="width:100%">
+                <span>Lock Room (Block New Joins)</span>
+                <input type="checkbox" id="chkLockRoom">
+              </label>
+            </div>
+
+            <div class="deck-panel panel-pad stack-sm">
+              <div class="section-head" style="margin-bottom:0.3rem">
+                <h2 class="section-title">Connected Players / Groups</h2>
+                <span class="chip tabular" id="lblPlayerCount">0</span>
+              </div>
+              <div class="roster-list" id="hostPlayersList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: DECKS ==================== -->
+      <section id="tab-decks" class="hidden">
+        <div class="deck-layout">
+          <div class="deck-panel panel-pad stack-sm">
+            <div class="section-head" style="margin-bottom:0.2rem">
+              <h2 class="section-title">Saved Decks</h2>
+              <button class="btn btn-sm btn-primary" id="btnNewDeck">+ New</button>
+            </div>
+            <div class="stack-sm" id="deckLibraryList"></div>
+            <div class="divider"></div>
+            <div class="stack-sm">
+              <span class="field-label">Templates</span>
+              <a class="btn btn-sm" href="/templates/questions_template.txt" download>Download .txt Template</a>
+              <a class="btn btn-sm" href="/templates/questions_template.csv" download>Download .csv Template</a>
+            </div>
+          </div>
+
+          <div class="deck-panel panel-pad stack-md">
+            <div class="section-head" style="margin-bottom:0">
+              <div style="flex:1;max-width:460px">
+                <label class="field-label" for="inpDeckTitle">Deck Title</label>
+                <input class="input" id="inpDeckTitle" placeholder="e.g., Grade 8 Science Review">
+              </div>
+              <div class="row-wrap">
+                <input type="file" id="inpImportDeckFile" accept=".txt,.csv" class="hidden">
+                <button class="btn btn-sm" id="btnImportDeck">Import .txt / .csv</button>
+                <button class="btn btn-sm" id="btnExportDeck">Export .txt</button>
+                <button class="btn btn-sm btn-danger" id="btnDeleteDeck">Delete</button>
+                <button class="btn btn-sm btn-primary" id="btnSaveDeck">Save Deck</button>
+              </div>
+            </div>
+
+            <div class="stack-sm" id="deckQuestionsEditor"></div>
+
+            <button class="btn" id="btnAddQuestion" style="align-self:flex-start">+ Add Question Card</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: PLAYERS & GROUPS ==================== -->
+      <section id="tab-players" class="hidden">
+        <div class="deck-layout">
+          <div class="deck-panel panel-pad stack-sm">
+            <div class="section-head" style="margin-bottom:0.2rem">
+              <h2 class="section-title">Saved Classes</h2>
+            </div>
+            <div class="stack-sm" id="rosterLibraryList"></div>
+            <div class="divider"></div>
+            <span class="field-label">Quick Paste or Import</span>
+            <textarea class="textarea" id="txtPasteStudents" placeholder="Paste one student per line (or use # Group Name headers)…"></textarea>
+            <div class="row-wrap">
+              <input class="input tabular" type="number" id="inpGroupCount" min="1" max="10" value="4" style="width:76px" title="Number of groups">
+              <button class="btn btn-sm btn-primary" id="btnRandomizeGroups" style="flex:1">Randomize Groups</button>
+            </div>
+            <input type="file" id="inpImportRosterFile" accept=".txt" class="hidden">
+            <div class="row-wrap">
+              <button class="btn btn-sm" id="btnImportRoster">Import .txt</button>
+              <a class="btn btn-sm" href="/templates/players_template.txt" download>Template .txt</a>
+            </div>
+          </div>
+
+          <div class="deck-panel panel-pad stack-md">
+            <div class="section-head" style="margin-bottom:0">
+              <div style="flex:1;max-width:420px">
+                <label class="field-label" for="inpRosterTitle">Class / Roster Name</label>
+                <input class="input" id="inpRosterTitle" placeholder="e.g., Grade 9 Section A">
+              </div>
+              <div class="row-wrap">
+                <button class="btn btn-sm" id="btnAddGroup">+ Add Group</button>
+                <button class="btn btn-sm" id="btnExportRoster">Export .txt</button>
+                <button class="btn btn-sm" id="btnShowLineupNow">Project Lineup</button>
+                <button class="btn btn-sm btn-primary" id="btnSaveRoster">Save & Apply</button>
+              </div>
+            </div>
+            <div class="groups-editor-grid" id="groupsEditorGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: REPORTS ==================== -->
+      <section id="tab-reports" class="hidden">
+        <div class="stack-md">
+          <div class="deck-panel panel-pad stack-md">
+            <div class="section-head" style="margin-bottom:0">
+              <div>
+                <h2 class="section-title">Current Session Analytics</h2>
+                <p class="section-sub">CSV files download automatically when you click Reveal Winners.</p>
+              </div>
+              <div class="row-wrap">
+                <a class="btn btn-sm btn-primary" href="/api/export/summary.csv" download>Download Summary CSV</a>
+                <a class="btn btn-sm" href="/api/export/detailed.csv" download>Download Detailed CSV</a>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Question</th>
+                    <th>Key</th>
+                    <th>Right</th>
+                    <th>Wrong</th>
+                    <th>Passed</th>
+                    <th>Trashed</th>
+                    <th>Timed Out</th>
+                  </tr>
+                </thead>
+                <tbody id="analyticsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="deck-panel panel-pad stack-sm">
+            <h2 class="section-title">Past Game Reports</h2>
+            <div id="historyList" class="stack-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: APPEARANCE / SETTINGS ==================== -->
+      <section id="tab-settings" class="hidden">
+        <div class="host-grid">
+          <div class="deck-panel panel-pad stack-md">
+            <div>
+              <h2 class="section-title">Customize Appearance</h2>
+              <p class="section-sub">Minimalist skeuomorphic card deck theme. Customize only name, light/dark, and accent color.</p>
+            </div>
+            <div>
+              <label class="field-label" for="inpGameName">Game Name</label>
+              <input class="input" id="inpGameName" maxlength="40" placeholder="Swipe">
+            </div>
+            <div>
+              <span class="field-label">Theme</span>
+              <div class="row-wrap">
+                <button class="btn" id="btnThemeLight">Light Table</button>
+                <button class="btn" id="btnThemeDark">Dark Felt</button>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">Color Accent</span>
+              <div class="swatch-row" id="accentSwatches">
+                <button class="swatch" data-accent="terracotta" style="background:#C85A32" title="Terracotta"></button>
+                <button class="swatch" data-accent="cobalt" style="background:#2563EB" title="Ocean Cobalt"></button>
+                <button class="swatch" data-accent="emerald" style="background:#15803D" title="Forest Emerald"></button>
+                <button class="swatch" data-accent="amber" style="background:#B45309" title="Warm Amber"></button>
+                <button class="swatch" data-accent="crimson" style="background:#BE123C" title="Crimson Rose"></button>
+                <button class="swatch" data-accent="teal" style="background:#0F766E" title="Deep Teal"></button>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btnSaveSettings" style="align-self:flex-start">Save Appearance</button>
+          </div>
+
+          <div class="deck-panel panel-pad stack-md">
+            <div>
+              <h2 class="section-title">Sound Effects Preview</h2>
+              <p class="section-sub">All sound effects are synthesized offline—no MP3 files or internet needed.</p>
+            </div>
+            <div class="row-wrap">
+              <button class="btn btn-sm" data-testsfx="whoosh">Whoosh</button>
+              <button class="btn btn-sm" data-testsfx="correct">Right Chime</button>
+              <button class="btn btn-sm" data-testsfx="wrong">Wrong Thud</button>
+              <button class="btn btn-sm" data-testsfx="later">Pass Pop</button>
+              <button class="btn btn-sm" data-testsfx="trash">Trash</button>
+              <button class="btn btn-sm" data-testsfx="handoff">Pass Device</button>
+              <button class="btn btn-sm" data-testsfx="drumroll">Drumroll</button>
+              <button class="btn btn-sm" data-testsfx="fanfare">Winner Fanfare</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/sfx.js"></script>
+  <script src="/js/wsClient.js"></script>
+  <script src="/js/templates.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

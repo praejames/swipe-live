@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="terracotta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swipe Live — Classroom Card Quiz</title>
+  <meta name="description" content="Offline classroom card-swiping quiz app for Mac Host, Projector TV, and local browser players.">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <style>
+    .launcher {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      gap: 2rem;
+    }
+    .launcher-header {
+      text-align: center;
+      max-width: 560px;
+    }
+    .launcher-header h1 {
+      margin: 0.7rem 0 0.4rem;
+      font-size: clamp(2.2rem, 5vw, 3.3rem);
+      font-weight: 850;
+      letter-spacing: -0.04em;
+    }
+    .launcher-header p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 960px;
+    }
+    .launch-card {
+      padding: 1.6rem 1.4rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+    }
+    .launch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-lifted);
+    }
+    .launch-card strong {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 2;
+    }
+    .launch-card span {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      position: relative;
+      z-index: 2;
+    }
+    .launch-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <main class="app-root launcher">
+    <div class="launcher-header">
+      <div class="brand-mark" style="justify-content:center">
+        <span class="brand-icon"></span>
+        <span id="lblBrand">Swipe</span>
+      </div>
+      <h1>Offline Classroom Card Quiz</h1>
+      <p>Connect devices on your local hotspot—no internet required. Host on Mac, project the live leaderboard, and let players swipe.</p>
+    </div>
+
+    <div class="launcher-grid">
+      <a class="playing-card launch-card" href="/host.html">
+        <span class="launch-tag">Teacher Mac</span>
+        <strong>Host Console</strong>
+        <span>Manage decks, groups, timers, lock room, cue questions, and launch Present Mode.</span>
+      </a>
+      <a class="playing-card launch-card" href="/projector.html">
+        <span class="launch-tag">TV / Screen</span>
+        <strong>Projector View</strong>
+        <span>Clean 10-foot display with QR code, group lineup, live team bars, and race-list reveal.</span>
+      </a>
+      <a class="playing-card launch-card" href="/play.html">
+        <span class="launch-tag">Student / Team</span>
+        <strong>Join Game</strong>
+        <span>Swipe Right for True, Left for False, Up to revisit later, or Down to trash.</span>
+      </a>
+      <a class="playing-card launch-card" href="/solo.html">
+        <span class="launch-tag">No Hotspot</span>
+        <strong>Solo Practice</strong>
+        <span>Play any saved deck straight on your Mac with timers, sound effects, and score export.</span>
+      </a>
+    </div>
+  </main>
+  <script src="/js/wsClient.js"></script>
+  <script>
+    fetch('/api/settings').then((r) => r.json()).then((s) => {
+      applyAppearance(s);
+      document.getElementById('lblBrand').textContent = s.gameName || 'Swipe';
+    }).catch(() => {});
+  </script>
+</body>
+</html>
